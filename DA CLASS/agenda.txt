@@ -1,0 +1,18 @@
+Intro to excel
+Format painter and formatting options
+Condition formatting and filtering 
+cell referencing 
+Basic excel function 
+-sum , avg , count , min , max , rand , randbetween
+-sum(sumif,sumifs)
+-avg(avgif,avgifs)
+
+Advanced topics
+1. Lookup function (vlookup,Hlookup,Xlookup)
+2. date and time function 
+3. Text functions
+4. Index,match,index(match)
+5. If, Nested IF
+6. Pivot charts and table
+7. data cleaning 
+8. Project

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <style>
+        body{
+            background-color:black;
+            color: white;
+            font-family: Arial, sans-serif;
+             overflow-x: hidden;
+        }
+.header{
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;             /* 🚀 smaller padding for responsiveness */
+    box-sizing: border-box;    /* 🚀 makes sure padding doesn’t add extra width */
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.logo img{
+    height: 40px;
+    margin-right: 10px;
+}
+
+.nav{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;          /* 🚀 prevents overflow by wrapping links */
+}
+
+.nav a{
+    margin: 0 10px;
+    text-decoration: none;
+    color: white;
+    white-space: nowrap;      /* 🚀 keeps text in one line */
+}
+
+.nav button{
+    width: 80px;
+    height: 35px;
+    background-color: #00d1b2;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+
+        /* Sign-in container */
+        .form-container{
+            width: 400px;
+            margin: 80px auto;
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #333;
+        }
+        .form-container h2{
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .tab-switch{
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .tab-switch span{
+            margin: 0 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .tab-switch .active{
+            color: #00d1b2;
+            border-bottom: 2px solid #00d1b2;
+            padding-bottom: 3px;
+        }
+        .form-container label{
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .form-container input{
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            background: #222;
+            color: white;
+        }
+        .form-container button{
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #00d1b2;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .divider{
+            text-align: center;
+            margin: 20px 0;
+            color: gray;
+        }
+        .google-btn, .create-btn{
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 6px;
+            text-align: center;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+        .google-btn{
+            background: #222;
+        }
+        .google-btn img{
+            height: 18px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        .create-btn{
+            background: #222;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <img src="./Images/light-logo_lNzGXRRlQ.png" alt="">
+            Sheryians coding school
+        </div>
+        <div class="nav">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'courses' %}">Courses</a>
+            <a href="{% url 'request' %}">Request Callback</a>
+            <a href="{% url 'signin' %}">signin</a>
+             <button>Sign In</button>
+           </a>
+        </div>
+    </div>
+
+    <!-- Sign In Form -->
+    <div class="form-container">
+        <h2>Sign In</h2>
+        <div class="tab-switch">
+            <span id="phone-tab">Phone</span>
+            <span id="email-tab" class="active">Email</span>
+        </div>
+
+        <form id="signin-form" method="post">
+            {% csrf_token %}
+            
+            <div id="email-form">
+                <label>Email address</label>
+                <input type="email" name="email" placeholder="Enter your email address" required>
+
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password here" required>
+            </div>
+
+            <div id="phone-form" style="display:none;">
+                <label>Phone number</label>
+                <input type="text" name="phone" placeholder="Enter your phone number">
+            </div>
+
+            <!-- reCAPTCHA -->
+            <!-- <div class="g-recaptcha" data-sitekey="YOUR_SITE_KEY"></div> -->
+
+            <button type="submit">Continue</button>
+        </form>
+
+        <div class="divider">Or</div>
+
+        <div class="google-btn">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+            Continue with Google
+        </div>
+
+        <div class="create-btn">
+            Create a New Account
+        </div>
+    </div>
+
+    <!-- reCAPTCHA script -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+    <!-- Tab Switch JS -->
+    <script>
+        const phoneTab = document.getElementById("phone-tab");
+        const emailTab = document.getElementById("email-tab");
+        const phoneForm = document.getElementById("phone-form");
+        const emailForm = document.getElementById("email-form");
+
+        phoneTab.addEventListener("click", function(){
+            phoneForm.style.display = "block";
+            emailForm.style.display = "none";
+            phoneTab.classList.add("active");
+            emailTab.classList.remove("active");
+        });
+
+        emailTab.addEventListener("click", function(){
+            phoneForm.style.display = "none";
+            emailForm.style.display = "block";
+            emailTab.classList.add("active");
+            phoneTab.classList.remove("active");
+        });
+    </script>
+
+</body>
+</html>
